@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://w4nqcm1ve8aw"]
 
-[ext_resource type="Texture2D" path="res://KennyAssets/Skins/cyborgFemaleA.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://djgcgjibpi3pe" path="res://KennyAssets/Skins/humanMaleA.png" id="1_04er3"]
 
 [resource]
-albedo_texture = ExtResource("1")
+albedo_texture = ExtResource("1_04er3")

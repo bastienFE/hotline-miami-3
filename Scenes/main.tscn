@@ -1,9 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cplcdexumls3a"]
 
+[ext_resource type="Texture2D" uid="uid://cwt8k6h0nj30j" path="res://Effects/Textures/Ilustração-de-Android-PNG.png" id="1_21xkr"]
 [ext_resource type="PackedScene" path="res://Scenes/enemy_spawner.tscn" id="2_spawner"]
-[ext_resource type="PackedScene" path="res://Scenes/hud.tscn" id="4_hud"]
-[ext_resource type="Material" path="res://Materials/M_Wall.tres" id="6_wall"]
-[ext_resource type="Material" path="res://Materials/M_Ground.tres" id="7_ground"]
+[ext_resource type="PackedScene" uid="uid://druv0vjwcs6vk" path="res://Scenes/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://da4rfbwbralbb" path="res://Scenes/player.tscn" id="6_21xkr"]
+[ext_resource type="Material" uid="uid://dv3h8atmuofoj" path="res://Materials/M_Wall.tres" id="6_wall"]
+[ext_resource type="Script" uid="uid://dbw68y7hwnvaf" path="res://Scripts/game_camera.gd" id="7_6bp64"]
+[ext_resource type="Material" uid="uid://cydel1l3csk0j" path="res://Materials/M_Ground.tres" id="7_ground"]
+[ext_resource type="Script" uid="uid://dshrpg714dgaq" path="res://Scripts/lights.gd" id="7_ynf5e"]
+[ext_resource type="PackedScene" uid="uid://rivhes4ox14l" path="res://Scenes/enemy.tscn" id="8_344ge"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial_1"]
 sky_top_color = Color(0.35, 0.38, 0.45, 1)
@@ -21,7 +26,19 @@ ambient_light_source = 2
 ambient_light_color = Color(0.75, 0.72, 0.7, 1)
 ambient_light_energy = 0.5
 tonemap_mode = 2
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
 glow_enabled = true
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+fog_light_energy = 1.97
+fog_sun_scatter = 1.0
+fog_density = 0.0409
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_21xkr"]
+albedo_texture = ExtResource("1_21xkr")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_1"]
 size = Vector2(100, 100)
@@ -52,56 +69,96 @@ size = Vector3(1, 1, 16)
 [sub_resource type="BoxMesh" id="WallMesh_3"]
 size = Vector3(1, 1, 16)
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=12226591]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1475618548]
 environment = SubResource("Environment_1")
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=940171690]
 collision_mask = 0
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=1772954366]
+material_override = SubResource("StandardMaterial3D_21xkr")
 mesh = SubResource("PlaneMesh_1")
 surface_material_override/0 = ExtResource("7_ground")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=102163117]
 shape = SubResource("WorldBoundary_1")
 
-[node name="Walls" type="StaticBody3D" parent="."]
+[node name="Walls" type="StaticBody3D" parent="." unique_id=392182830]
 collision_mask = 0
 
-[node name="WallNorth" type="CollisionShape3D" parent="Walls"]
+[node name="WallNorth" type="CollisionShape3D" parent="Walls" unique_id=630355731]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -8.5)
 shape = SubResource("WallShape_0")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallNorth"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallNorth" unique_id=779445339]
 mesh = SubResource("WallMesh_0")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="WallSouth" type="CollisionShape3D" parent="Walls"]
+[node name="WallSouth" type="CollisionShape3D" parent="Walls" unique_id=198213046]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 8.5)
 shape = SubResource("WallShape_1")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallSouth"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallSouth" unique_id=139038721]
 mesh = SubResource("WallMesh_1")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="WallWest" type="CollisionShape3D" parent="Walls"]
+[node name="WallWest" type="CollisionShape3D" parent="Walls" unique_id=497032983]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0.5, 0)
 shape = SubResource("WallShape_2")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallWest"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallWest" unique_id=167122259]
 mesh = SubResource("WallMesh_2")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="WallEast" type="CollisionShape3D" parent="Walls"]
+[node name="WallEast" type="CollisionShape3D" parent="Walls" unique_id=1935363290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0.5, 0)
 shape = SubResource("WallShape_3")
 
-[node name="Mesh" type="MeshInstance3D" parent="Walls/WallEast"]
+[node name="Mesh" type="MeshInstance3D" parent="Walls/WallEast" unique_id=128459689]
 mesh = SubResource("WallMesh_3")
 surface_material_override/0 = ExtResource("6_wall")
 
-[node name="EnemySpawner" parent="." instance=ExtResource("2_spawner")]
+[node name="EnemySpawner" parent="." unique_id=696223377 instance=ExtResource("2_spawner")]
+enemy_scenes = Array[PackedScene]([ExtResource("8_344ge")])
+start_interval = 0.0
 
-[node name="HUD" parent="." instance=ExtResource("4_hud")]
+[node name="HUD" parent="." unique_id=953171424 instance=ExtResource("4_hud")]
+
+[node name="Lights" type="Node3D" parent="." unique_id=905414264]
+script = ExtResource("7_ynf5e")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Lights" unique_id=518241649]
+transform = Transform3D(0.66115475, 0.04591925, -0.748843, 0.75024956, -0.04046618, 0.6599152, -1.7179971e-09, -0.9981252, -0.0612053, -14.814072, 8.308528, 0)
+light_color = Color(1, 0, 0, 1)
+light_energy = 10.51
+light_volumetric_fog_energy = 16.0
+shadow_enabled = true
+shadow_bias = 1.585
+spot_range = 27.485672
+spot_angle = 56.609585
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Lights" unique_id=1938198800]
+transform = Transform3D(-0.65903586, 0.03569215, 0.75126415, 0.75016487, -0.040627476, 0.66000164, 0.054078847, 0.9985367, -3.5090224e-08, 14.645033, 8.308528, 0)
+light_color = Color(1, 0, 0, 1)
+light_energy = 10.51
+light_volumetric_fog_energy = 16.0
+shadow_enabled = true
+shadow_bias = 1.585
+spot_range = 27.485672
+spot_angle = 56.609585
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Lights" unique_id=1088450004]
+transform = Transform3D(1, 0, 0, 0, 0.74682397, 0.66502184, 0, -0.66502184, 0.74682397, -1.9073486e-06, 16.425455, 20.062025)
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.208
+light_volumetric_fog_energy = 16.0
+shadow_enabled = true
+shadow_bias = 1.585
+
+[node name="Player" parent="." unique_id=158890216 instance=ExtResource("6_21xkr")]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1757326935]
+transform = Transform3D(1, 0, 0, 0, 0.7006727, 0.71348286, 0, -0.71348286, 0.7006727, 9.536743e-07, 9.024609, 13.418856)
+script = ExtResource("7_6bp64")

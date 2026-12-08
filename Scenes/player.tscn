@@ -1,11 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://da4rfbwbralbb"]
 
+[ext_resource type="Script" uid="uid://c5u8wtemf6luu" path="res://Scripts/player.gd" id="1_vgqql"]
+[ext_resource type="PackedScene" path="res://Scenes/attack_vfx.tscn" id="2_fkybt"]
 [ext_resource type="PackedScene" path="res://Scenes/kenney_character.tscn" id="2_kenney"]
-[ext_resource type="Material" path="res://Materials/M_Skin_Player.tres" id="3_skin"]
+[ext_resource type="Material" uid="uid://w4nqcm1ve8aw" path="res://Materials/M_Skin_Player.tres" id="3_skin"]
 [ext_resource type="AudioStream" path="res://Effects/Sounds/sfx_player_hurt.tres" id="6_hurt"]
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_idle"]
 animation = &"IdleAnims/Root|Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vgqql"]
+animation = &"JumpAnims/Root|Jump"
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_run"]
 animation = &"RunAnims/Root|Run"
@@ -13,34 +18,48 @@ animation = &"RunAnims/Root|Run"
 [sub_resource type="AnimationNodeStateMachineTransition" id="Transition_start"]
 advance_mode = 2
 
-[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_to_run"]
-xfade_time = 0.1
-advance_mode = 2
-advance_condition = &"running"
-
 [sub_resource type="AnimationNodeStateMachineTransition" id="Transition_to_idle"]
 xfade_time = 0.15
 advance_mode = 2
 advance_condition = &"idle"
 
+[sub_resource type="AnimationNodeStateMachineTransition" id="Transition_to_run"]
+xfade_time = 0.1
+advance_mode = 2
+advance_condition = &"running"
+
 [sub_resource type="AnimationNodeStateMachine" id="StateMachine_1"]
 states/Idle/node = SubResource("AnimationNodeAnimation_idle")
-states/Idle/position = Vector2(380, 100)
+states/Idle/position = Vector2(382, 100)
+states/Jump/node = SubResource("AnimationNodeAnimation_vgqql")
+states/Jump/position = Vector2(468, -29)
 states/Run/node = SubResource("AnimationNodeAnimation_run")
 states/Run/position = Vector2(620, 100)
 states/Start/position = Vector2(180, 100)
-transitions = ["Start", "Idle", SubResource("Transition_start"), "Idle", "Run", SubResource("Transition_to_run"), "Run", "Idle", SubResource("Transition_to_idle")]
+transitions = ["Start", "Idle", SubResource("Transition_start"), "Run", "Idle", SubResource("Transition_to_idle"), "Idle", "Run", SubResource("Transition_to_run")]
+graph_offset = Vector2(-131, -77)
 
-[node name="Player" type="CharacterBody3D" groups=["player"]]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6t5aa"]
+radius = 0.31054688
+height = 3.7885742
 
-[node name="Model" parent="." instance=ExtResource("2_kenney")]
+[node name="Player" type="CharacterBody3D" unique_id=1509119356 groups=["player"]]
+collision_layer = 2
+script = ExtResource("1_vgqql")
+attack_fx = ExtResource("2_fkybt")
+
+[node name="Model" parent="." unique_id=427594836 instance=ExtResource("2_kenney")]
 skin = ExtResource("3_skin")
 
-[node name="AnimationTree" type="AnimationTree" parent="Model"]
+[node name="AnimationTree" type="AnimationTree" parent="Model" unique_id=525402246]
 tree_root = SubResource("StateMachine_1")
 anim_player = NodePath("../AnimationPlayer")
 parameters/conditions/idle = true
 parameters/conditions/running = false
 
-[node name="HurtSound" type="AudioStreamPlayer" parent="."]
+[node name="HurtSound" type="AudioStreamPlayer" parent="." unique_id=720190606]
 stream = ExtResource("6_hurt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1625526415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8988863, 0.15187621)
+shape = SubResource("CapsuleShape3D_6t5aa")

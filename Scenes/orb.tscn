@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bgqxcw08o8ru3"]
+
+[ext_resource type="Script" uid="uid://c7w7intlhdl8e" path="res://Scenes/orb.gd" id="1_caui3"]
+[ext_resource type="Texture2D" uid="uid://biwmfskc1cro2" path="res://Effects/Textures/smiling big brother.png" id="2_ryljl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ixj6x"]
+albedo_color = Color(0, 0.7764706, 1, 1)
+albedo_texture = ExtResource("2_ryljl")
+metallic = 0.77
+roughness = 0.32
+
+[sub_resource type="SphereMesh" id="SphereMesh_caui3"]
+material = SubResource("StandardMaterial3D_ixj6x")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ryljl"]
+radius = 0.50245225
+
+[node name="Orb" type="Area3D" unique_id=247353286]
+script = ExtResource("1_caui3")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=884914552]
+light_color = Color(0.011764706, 0.6431373, 1, 1)
+light_energy = 16.0
+light_indirect_energy = 16.0
+omni_range = 14.476485
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1976826127]
+mesh = SubResource("SphereMesh_caui3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1577807684]
+shape = SubResource("SphereShape3D_ryljl")

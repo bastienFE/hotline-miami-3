@@ -1,7 +1,8 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cydel1l3csk0j"]
 
-[ext_resource type="Texture2D" path="res://Materials/ground_tiles.png" id="1"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jc0sq"]
+load_path = "res://.godot/imported/rome the train.jpg-aca33784e64c4ad6d81a1eb17be76e10.s3tc.ctex"
 
 [resource]
-albedo_texture = ExtResource("1")
+albedo_texture = SubResource("CompressedTexture2D_jc0sq")
 uv1_scale = Vector3(50, 50, 1)
